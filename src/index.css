@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+  --font-edutech: "Quicksand", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply text-slate-900 antialiased relative flex flex-col min-h-screen font-edutech bg-[#F1F5F9];
+  }
+}
+
+@layer components {
+  .bg-overlay {
+    @apply fixed inset-0 bg-blue-900/65 backdrop-blur-[4px] -z-10;
+    /* Optional: overlay for landing page if we keep the background image there */
+  }
+
+  .glass-card {
+    @apply bg-white border border-slate-200 shadow-sm transition-all duration-200;
+  }
+
+  .sidebar-gradient {
+    @apply bg-gradient-to-br from-blue-900 to-indigo-900 text-white;
+  }
+
+  .btn-primary {
+    @apply bg-blue-900 text-white font-bold rounded-xl shadow-lg shadow-blue-900/20 active:scale-95 transition-all hover:bg-blue-800 disabled:bg-blue-300;
+  }
+
+  .btn-secondary {
+    @apply bg-white border border-slate-200 text-slate-600 font-bold rounded-xl shadow-sm hover:bg-slate-50 transition-all;
+  }
+
+  .btn-success {
+    @apply bg-emerald-600 text-white font-bold rounded-xl shadow-md hover:bg-emerald-700 transition-all;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-400 rounded-full;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    display: block !important;
+  }
+  body {
+    background: none !important;
+    background-color: white !important;
+  }
+}
+
